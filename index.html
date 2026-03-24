@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>naveIQ V1 Paid MVP — Clickable Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF;--bg-alt:#F8FAFC;--bg-dark:#0F172A;--navy:#1C3A60;--navy-deep:#0F172A;--cyan:#2F8F8F;--cyan-bright:#57E2DB;--green:#22A355;--coral:#DC2626;--amber:#D97706;--blue:#2563EB;--text:#0F172A;--text-mid:#475569;--text-dim:#64748B;--text-faint:#94A3B8;--border:#E2E8F0;--border-dark:#CBD5E1;--shadow-sm:0 1px 3px rgba(15,23,42,0.06),0 1px 2px rgba(15,23,42,0.04);--shadow:0 4px 16px rgba(15,23,42,0.08),0 1px 4px rgba(15,23,42,0.04);--shadow-md:0 8px 32px rgba(15,23,42,0.10),0 2px 8px rgba(15,23,42,0.06);--shadow-lg:0 20px 60px rgba(15,23,42,0.14),0 4px 16px rgba(15,23,42,0.08);--r:12px;--rs:8px;--rl:18px;--font:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;--mono:'DM Mono','SF Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font);background:linear-gradient(180deg,#fff 0%,#f7fbfd 100%);color:var(--text);line-height:1.45;-webkit-font-smoothing:antialiased;overflow:hidden}
+button,input,select{font:inherit}
+.bg-grid{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bg-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.9;animation:orbFloat 20s ease-in-out infinite}
+.bg-orb-1{width:360px;height:360px;background:rgba(87,226,219,0.08);top:7%;left:-5%}
+.bg-orb-2{width:320px;height:320px;background:rgba(28,58,96,0.06);top:50%;right:-8%;animation-delay:4s}
+.bg-orb-3{width:280px;height:280px;background:rgba(87,226,219,0.05);bottom:5%;left:28%;animation-delay:8s}
+.bg-dots{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(rgba(28,58,96,0.055) 1px,transparent 1px);background-size:32px 32px}
+@keyframes orbFloat{0%,100%{transform:translateY(24px) scale(.96)}50%{transform:translateY(-24px) scale(1.06)}}
+.app{position:relative;z-index:1;display:grid;grid-template-rows:72px 1fr;height:100vh}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:1px solid rgba(226,232,240,.8);background:rgba(255,255,255,.9);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:24px}.brand-logo{display:flex;align-items:center;flex:0 0 auto}.brand-logo img{height:28px;display:block}.brand-copy{padding-left:6px}.brand-copy h1{font-size:18px;margin-bottom:2px}.brand-copy p{font-size:12px;color:var(--text-dim)}
+.brand h1{font-size:18px;letter-spacing:-.03em}.brand p{font-size:12px;color:var(--text-dim)}
+.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.pill{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(87,226,219,.24);background:rgba(87,226,219,.10);color:var(--navy);font-size:12px}
+.mono{font-family:var(--mono)} .live-dot{width:8px;height:8px;border-radius:50%;background:#22A355;box-shadow:0 0 0 5px rgba(34,163,85,.12)}
+.btn{height:38px;border-radius:10px;padding:0 14px;border:none;cursor:pointer;transition:.2s ease;font-size:13px;font-weight:600}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--cyan-bright);color:var(--navy-deep);box-shadow:0 8px 24px rgba(87,226,219,.28)}
+.btn-secondary{background:#fff;border:1px solid var(--border);color:var(--navy);box-shadow:var(--shadow-sm)}
+.btn-ghost{background:transparent;color:var(--text-dim);border:1px solid transparent}
+.main{display:grid;grid-template-columns:300px 1fr;min-height:0}
+.sidebar{padding:18px;border-right:1px solid rgba(226,232,240,.8);background:rgba(255,255,255,.7);backdrop-filter:blur(12px);overflow:auto}
+.workspace{padding:22px;overflow:auto}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin-bottom:14px}
+.section-label::before{content:'';width:18px;height:2px;background:var(--cyan-bright);transform:skewX(-20deg)}
+.account-card{padding:16px;border-radius:18px;background:#fff;border:1px solid var(--border);box-shadow:var(--shadow);margin-bottom:18px}
+.account-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:14px}.account-top h2{font-size:18px;letter-spacing:-.03em}.account-top p{font-size:12px;color:var(--text-dim);margin-top:4px}
+.score-badge{padding:8px 10px;border-radius:10px;background:rgba(87,226,219,.12);color:var(--navy);font-size:12px;font-weight:700}
+.account-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}.account-metric{padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--bg-alt)}.account-metric .k{font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}.account-metric .v{font-size:20px;font-weight:800;letter-spacing:-.03em}.account-metric .s{font-size:11px;color:var(--text-dim);margin-top:4px;line-height:1.45}
+.module-list{display:flex;flex-direction:column;gap:8px}.module-btn{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:flex-start;text-align:left;padding:12px;border-radius:14px;border:1px solid transparent;background:transparent;cursor:pointer;transition:.2s}.module-btn:hover{background:rgba(255,255,255,.72);border-color:var(--border)}.module-btn.active{background:#fff;border-color:rgba(87,226,219,.34);box-shadow:var(--shadow-sm)}
+.module-num{width:34px;height:34px;border-radius:10px;background:rgba(28,58,96,.08);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--navy)}
+.module-btn.active .module-num{background:rgba(87,226,219,.16)}
+.module-title{font-size:13px;font-weight:700;line-height:1.35}.module-desc{font-size:11px;color:var(--text-dim);line-height:1.5;margin-top:4px}
+.view{display:none}.view.active{display:block}
+.header-card{padding:20px 22px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.82) 100%);border:1px solid rgba(226,232,240,.9);box-shadow:var(--shadow-md);margin-bottom:18px}
+.view-title{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.view-title h2{font-size:30px;letter-spacing:-.04em;line-height:1.05;margin-bottom:10px}.view-title p{max-width:860px;color:var(--text-mid);font-size:14px;line-height:1.65}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.meta-chip{font-size:12px;padding:7px 10px;border-radius:999px;background:rgba(87,226,219,.10);border:1px solid rgba(87,226,219,.24);color:var(--navy)}
+.hero-grid,.two-col,.three-col,.blueprint,.matrix,.kpi-grid,.data-grid,.onboarding-grid{display:grid;gap:18px;margin-bottom:18px}
+.hero-grid{grid-template-columns:1.45fr .95fr}.two-col{grid-template-columns:1.06fr .94fr}.three-col{grid-template-columns:repeat(3,1fr)}.blueprint{grid-template-columns:1.08fr .92fr}.matrix{grid-template-columns:1.15fr .85fr}.kpi-grid{grid-template-columns:repeat(4,1fr)}.data-grid{grid-template-columns:repeat(2,1fr)}.onboarding-grid{grid-template-columns:1.05fr .95fr}
+.card{scroll-margin-top:102px;background:rgba(255,255,255,.88);border:1px solid rgba(226,232,240,.9);border-radius:18px;box-shadow:var(--shadow);padding:18px}
+.card-dark{background:linear-gradient(180deg, rgba(15,23,42,1) 0%, rgba(21,36,59,1) 100%);border:1px solid rgba(87,226,219,.15);color:#E2E8F0;box-shadow:0 18px 40px rgba(15,23,42,.24)}
+.card-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.card-title h3{font-size:16px;letter-spacing:-.02em}.card-title p{font-size:12px;color:var(--text-dim);margin-top:3px}.card-dark .card-title p{color:#94A3B8}
+.kpi{padding:16px;border-radius:14px;background:#fff;border:1px solid var(--border);box-shadow:var(--shadow-sm)}.kpi .label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);margin-bottom:6px}.kpi .value{font-size:28px;font-weight:700;letter-spacing:-.03em}.kpi .delta{font-size:12px;margin-top:4px;color:var(--text-dim)}.good{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--coral)}
+.priority-list,.insight-list,.steps,.timeline{display:flex;flex-direction:column;gap:12px}.priority{position:relative;overflow:hidden;padding:16px;border-radius:16px;border:1px solid var(--border);background:#fff;box-shadow:var(--shadow-sm);display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}.priority-main{display:flex;gap:12px}.priority-rank{width:34px;height:34px;border-radius:10px;background:rgba(87,226,219,.14);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--navy);flex-shrink:0}.priority h4{font-size:15px;line-height:1.35;margin-bottom:4px}.priority p{font-size:13px;color:var(--text-mid);line-height:1.55}.priority-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tag{font-size:11px;padding:6px 8px;border-radius:999px;border:1px solid var(--border);background:var(--bg-alt);color:var(--text-dim)}
+.impact-box{text-align:right;min-width:150px}.impact-box .n{font-size:24px;font-weight:800;letter-spacing:-.03em;color:var(--navy)}.impact-box .t{font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.08em}
+.metric-table,.score-list{display:flex;flex-direction:column;gap:10px}.metric-row{display:grid;grid-template-columns:180px 1fr 74px;gap:10px;align-items:center}.metric-row .m-label{font-size:12px;color:var(--text-dim);font-weight:600}.bar{height:9px;background:#EAF0F7;border-radius:999px;overflow:hidden}.bar > span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--cyan-bright),#4ea9f4)}.metric-row .m-value{font-size:12px;color:var(--text-mid);text-align:right;font-family:var(--mono)}
+.insight{padding:14px;border-radius:14px;background:var(--bg-alt);border:1px solid var(--border)}.insight h4{font-size:13px;margin-bottom:4px}.insight p{font-size:12px;color:var(--text-mid);line-height:1.55}
+.signal{display:inline-flex;align-items:center;gap:8px;font-size:11px;padding:7px 9px;border-radius:999px;border:1px solid var(--border);color:var(--text-dim);background:#fff}.signal .dot{width:8px;height:8px;border-radius:50%}.dot.good{background:var(--green)}.dot.warn{background:var(--amber)}.dot.bad{background:var(--coral)}.dot.info{background:var(--blue)}
+.step{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;padding:12px;border-radius:14px;background:#fff;border:1px solid var(--border)}.step-num{width:32px;height:32px;border-radius:9px;background:rgba(28,58,96,.08);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--navy)}.step h4{font-size:13px;margin-bottom:4px}.step p{font-size:12px;color:var(--text-mid);line-height:1.5}
+.data-block{padding:14px;border-radius:14px;background:#fff;border:1px solid var(--border)}.data-block h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint);margin-bottom:8px}.data-block ul{list-style:none;display:flex;flex-direction:column;gap:7px}.data-block li{font-size:12px;color:var(--text-mid);line-height:1.5}
+.terminal{background:#0B1220;border:1px solid rgba(87,226,219,.15);border-radius:16px;padding:16px;box-shadow:0 18px 38px rgba(15,23,42,.26)}.terminal .head{display:flex;align-items:center;gap:8px;margin-bottom:12px}.terminal .head span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18)}.terminal pre{white-space:pre-wrap;color:#D6E6FF;font-family:var(--mono);font-size:12px;line-height:1.65}
+.callout{padding:16px;border-radius:16px;border:1px solid rgba(87,226,219,.28);background:linear-gradient(180deg, rgba(87,226,219,.10) 0%, rgba(255,255,255,1) 100%)}.callout h4{font-size:14px;margin-bottom:6px}.callout p,.small{font-size:13px;color:var(--text-mid);line-height:1.55}
+.footer-note{padding:16px;border-radius:16px;background:#fff;border:1px dashed var(--border-dark);font-size:13px;color:var(--text-mid);line-height:1.6;margin-top:16px}
+.onboarding-card{position:relative;overflow:hidden}
+.onboarding-step{display:none}
+.onboarding-step.active{display:block;animation:fadeStep .22s ease}
+@keyframes fadeStep{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.scan-shell{display:flex;flex-direction:column;gap:14px}
+.deploy-box{padding:18px;border-radius:18px;border:1px solid rgba(87,226,219,.18);background:linear-gradient(135deg, rgba(87,226,219,.10), rgba(255,255,255,.98) 58%, rgba(124,108,255,.08));box-shadow:var(--shadow-sm)}
+.deploy-box h4{font-size:16px;margin-bottom:6px}
+.deploy-box p{font-size:13px;color:var(--text-mid);line-height:1.6}
+.scan-status{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border-radius:14px;border:1px solid var(--border);background:#fff}
+.scan-status strong{font-size:14px}
+.scan-status p{font-size:12px;color:var(--text-mid);margin-top:4px}
+.scan-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.post-analysis-cta{display:flex;justify-content:flex-start;margin-top:16px}
+.mini-list{display:flex;flex-direction:column;gap:10px}
+.mini-item{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;background:#fff;border:1px solid var(--border)}
+.mini-item .mini-num{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg, rgba(87,226,219,.22), rgba(124,108,255,.18));display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--navy);flex-shrink:0}
+.mini-item h4{font-size:13px;margin-bottom:3px}
+.mini-item p{font-size:12px;color:var(--text-mid);line-height:1.5}
+.progress-top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}.progress-track{flex:1;height:8px;border-radius:999px;background:#EAF0F7;overflow:hidden}.progress-track span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan-bright),#4ea9f4);width:25%;transition:.25s}
+.flow-steps{display:flex;gap:8px;flex-wrap:wrap}.flow-pill{padding:8px 10px;border-radius:999px;background:#fff;border:1px solid var(--border);font-size:12px;color:var(--text-dim)}.flow-pill.active{background:rgba(87,226,219,.12);border-color:rgba(87,226,219,.32);color:var(--navy);font-weight:700}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;color:var(--text-dim);font-weight:600}.field input,.field select{height:42px;border-radius:12px;border:1px solid var(--border);background:#fff;padding:0 12px;color:var(--text)}
+.connector-list,.choice-list{display:flex;flex-direction:column;gap:10px}.connector,.choice{padding:14px;border-radius:14px;border:1px solid var(--border);background:#fff;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.connector.active,.choice.active{border-color:rgba(87,226,219,.42);box-shadow:0 0 0 4px rgba(87,226,219,.10)}.connector h4,.choice h4{font-size:14px;margin-bottom:3px}.connector p,.choice p{font-size:12px;color:var(--text-mid);line-height:1.5}
+.check{width:20px;height:20px;border-radius:50%;border:1px solid var(--border-dark);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;flex-shrink:0}.active .check{background:var(--green);border-color:var(--green)}
+.snapshot-box{padding:16px;border-radius:16px;background:var(--bg-alt);border:1px solid var(--border)}.snapshot-box h4{font-size:13px;margin-bottom:8px}.snapshot-box p{font-size:12px;color:var(--text-mid);line-height:1.55}
+.blueprint-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.tab-chip{padding:8px 12px;border-radius:999px;border:1px solid var(--border);background:#fff;font-size:12px;color:var(--text-dim);cursor:pointer}.tab-chip.active{background:rgba(87,226,219,.12);border-color:rgba(87,226,219,.32);color:var(--navy);font-weight:700}
+.blueprint-screen{display:none}.blueprint-screen.active{display:block}
+.timeline-item{display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;background:#fff;border:1px solid var(--border)}.timeline-item .time{font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.08em;padding-top:3px}.timeline-item h4{font-size:13px;margin-bottom:4px}.timeline-item p{font-size:12px;color:var(--text-mid)}
+.score-row{display:grid;grid-template-columns:160px 1fr 84px;gap:10px;align-items:center}.score-row .s-label{font-size:12px;color:var(--text-dim);font-weight:600}.score-row .s-value{font-size:12px;color:var(--text-mid);text-align:right;font-family:var(--mono)}
+@media (max-width:1220px){.hero-grid,.two-col,.three-col,.blueprint,.matrix,.kpi-grid,.data-grid,.onboarding-grid{grid-template-columns:1fr 1fr}.kpi-grid .kpi:last-child{grid-column:span 2}}
+@media (max-width:980px){body{overflow:auto}.app{height:auto;grid-template-rows:auto auto}.main{grid-template-columns:1fr}.sidebar{border-right:none;border-bottom:1px solid var(--border)}.workspace{overflow:visible}.hero-grid,.two-col,.three-col,.blueprint,.matrix,.kpi-grid,.data-grid,.onboarding-grid,.form-grid{grid-template-columns:1fr}.impact-box{text-align:left}}
+
+
+/* Premium SaaS visual upgrade */
+:root{
+  --bg:#07111F;
+  --panel:#0E1A2B;
+  --panel-2:#132238;
+  --surface:#FFFFFF;
+  --surface-2:#F5F9FC;
+  --surface-3:#EEF6FA;
+  --ink:#0F172A;
+  --navy:#183557;
+  --navy-deep:#091423;
+  --cyan:#24B8C6;
+  --cyan-bright:#57E2DB;
+  --violet:#7C6CFF;
+  --violet-soft:#F1EEFF;
+  --green:#14B86A;
+  --green-soft:#EAFBF3;
+  --amber:#F59E0B;
+  --amber-soft:#FFF6E5;
+  --coral:#F04E62;
+  --coral-soft:#FFF0F3;
+  --blue:#2563EB;
+  --blue-soft:#EEF4FF;
+  --shadow-sm:0 8px 24px rgba(8,15,31,.06);
+  --shadow:0 18px 42px rgba(8,15,31,.10),0 2px 10px rgba(8,15,31,.05);
+  --shadow-md:0 22px 56px rgba(8,15,31,.14),0 3px 14px rgba(8,15,31,.06);
+  --shadow-lg:0 36px 90px rgba(8,15,31,.18),0 8px 24px rgba(8,15,31,.08);
+}
+body{
+  background:
+    radial-gradient(circle at top left, rgba(87,226,219,.16), transparent 28%),
+    radial-gradient(circle at top right, rgba(124,108,255,.12), transparent 24%),
+    linear-gradient(180deg, #08111E 0%, #0C1728 18%, #F4F9FC 18%, #F6FAFD 100%);
+}
+.bg-dots{opacity:.4}
+.topbar{
+  background:linear-gradient(180deg, rgba(9,20,35,.88) 0%, rgba(13,24,42,.78) 100%);
+  border-bottom:1px solid rgba(87,226,219,.10);
+  box-shadow:0 10px 30px rgba(8,15,31,.16);
+}
+.brand-copy h1,.brand h1{color:#F8FAFC}
+.brand-copy p,.brand p{color:#9FB1C8}
+.pill{background:rgba(87,226,219,.12);border-color:rgba(87,226,219,.18);color:#D7FFFD}
+.btn-primary{background:linear-gradient(135deg, #57E2DB 0%, #7CE8D6 100%);color:#0A1726;box-shadow:0 14px 34px rgba(87,226,219,.28)}
+.btn-secondary{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.10);color:#E5EEF9}
+.btn-ghost{color:#B8C6D9}
+.main{grid-template-columns:310px 1fr}
+.sidebar{
+  background:linear-gradient(180deg, rgba(9,20,35,.92) 0%, rgba(14,26,43,.88) 100%);
+  border-right:1px solid rgba(255,255,255,.06);
+}
+.workspace{padding:24px 26px 30px}
+.section-label{color:#9FBCD9}
+.section-label::before{background:linear-gradient(90deg, var(--cyan-bright), #86F0E8)}
+.account-card{
+  background:linear-gradient(180deg, rgba(17,31,51,1) 0%, rgba(13,24,42,1) 100%);
+  border-color:rgba(87,226,219,.14);
+  box-shadow:0 20px 55px rgba(0,0,0,.28);
+}
+.account-top h2{color:#F8FAFC}
+.account-top p{color:#8DA4C1}
+.score-badge{background:linear-gradient(135deg, rgba(87,226,219,.16), rgba(36,184,198,.20));color:#D5FFFD;border:1px solid rgba(87,226,219,.18)}
+.account-metric{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));border-color:rgba(255,255,255,.08)}
+.account-metric .k{color:#91A7C4}
+.account-metric .v{color:#FFFFFF}
+.account-metric .s{color:#B2C1D4}
+.module-btn{color:#D9E6F2;border-color:transparent;background:transparent;transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.module-btn:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.08);transform:translateX(3px)}
+.module-btn.active{background:linear-gradient(135deg, rgba(87,226,219,.14), rgba(124,108,255,.14));border-color:rgba(87,226,219,.20);box-shadow:none}
+.module-num{background:rgba(255,255,255,.08);color:#DDE9F5}
+.module-btn.active .module-num{background:linear-gradient(135deg, rgba(87,226,219,.22), rgba(124,108,255,.22));color:#FFF}
+.module-desc{color:#93AAC4}
+.header-card{
+  background:linear-gradient(135deg, rgba(24,53,87,.98) 0%, rgba(20,40,69,.96) 58%, rgba(25,65,96,.92) 100%);
+  border:1px solid rgba(87,226,219,.12);
+  color:#F8FAFC;
+  box-shadow:0 26px 60px rgba(8,15,31,.22);
+}
+.view-title h2{color:#FFF}
+.view-title p{color:#D2DEEA}
+.meta-chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.10);color:#E8F1F8}
+.progress-track{background:rgba(255,255,255,.10)}
+#progressFill{background:linear-gradient(90deg, #57E2DB 0%, #7C6CFF 100%)}
+.flow-pill{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:#D5E4F5}
+.flow-pill.active{background:linear-gradient(135deg, rgba(87,226,219,.18), rgba(124,108,255,.18));border-color:rgba(87,226,219,.22);color:#FFF}
+.card{scroll-margin-top:102px;
+  background:linear-gradient(180deg, rgba(255,255,255,.96) 0%, rgba(250,252,255,.98) 100%);
+  border:1px solid rgba(214,226,238,.92);
+  box-shadow:var(--shadow);
+}
+.card-dark{background:linear-gradient(180deg,#0B1728 0%, #11243C 100%);border-color:rgba(87,226,219,.12)}
+.card-title h3{font-size:17px}
+.card-title p{color:#64748B}
+.kpi{
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg, #FFFFFF 0%, #F8FBFD 100%);
+  border:1px solid rgba(219,229,236,.95);
+}
+.kpi::before{content:'';position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg, #57E2DB 0%, #24B8C6 55%, #7C6CFF 100%)}
+.kpi:nth-child(2)::before{background:linear-gradient(90deg,#14B86A,#57E2DB)}
+.kpi:nth-child(3)::before{background:linear-gradient(90deg,#F59E0B,#FFD66B)}
+.kpi:nth-child(4)::before{background:linear-gradient(90deg,#F04E62,#FF8B9E)}
+.kpi .value{color:#08111E}
+.priority{position:relative;overflow:hidden;
+  background:linear-gradient(180deg, #FFFFFF 0%, #FBFDFF 100%);
+  border:1px solid #DCE8F2;
+  box-shadow:0 12px 28px rgba(12,24,41,.08);
+}
+.priority:nth-child(1){background:linear-gradient(135deg, rgba(87,226,219,.12) 0%, rgba(255,255,255,.98) 52%, rgba(124,108,255,.08) 100%);border-color:rgba(87,226,219,.26)}
+.priority::after{content:'';position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg, rgba(87,226,219,.9), rgba(124,108,255,.7));opacity:.22}
+.priority:nth-child(2){background:linear-gradient(135deg, rgba(124,108,255,.10) 0%, rgba(255,255,255,.98) 56%, rgba(87,226,219,.06) 100%);border-color:rgba(124,108,255,.18)}
+.priority:nth-child(3){background:linear-gradient(135deg, rgba(240,78,98,.08) 0%, rgba(255,255,255,.98) 56%, rgba(245,158,11,.08) 100%);border-color:rgba(240,78,98,.15)}
+.priority-rank{background:linear-gradient(135deg, rgba(87,226,219,.22), rgba(124,108,255,.18));color:#14314F;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.impact-box{
+  background:linear-gradient(180deg, #0E1A2B 0%, #132238 100%);
+  border:1px solid rgba(87,226,219,.16);
+  border-radius:16px;
+  padding:14px 14px 12px;
+  box-shadow:0 12px 26px rgba(9,20,35,.18);
+}
+.impact-box .n{color:#57E2DB}
+.impact-box .t{color:#9CB1C9}
+.tag{background:#F6FAFD;border-color:#D9E6F1;color:#48627D}
+.signal{background:rgba(24,53,87,.05);border:1px solid rgba(24,53,87,.08);padding:6px 10px;border-radius:999px}
+.signal .dot.good{background:#14B86A}.signal .dot.warn{background:#F59E0B}.signal .dot.info{background:#2563EB}
+.connector,.choice{
+  background:linear-gradient(180deg,#FFFFFF 0%, #F8FBFE 100%);
+  border:1px solid #DCE7F0;
+  box-shadow:0 10px 24px rgba(12,24,41,.05);
+}
+.connector.active,.choice.active{
+  background:linear-gradient(135deg, rgba(87,226,219,.12), rgba(255,255,255,1) 58%, rgba(124,108,255,.08));
+  border-color:rgba(87,226,219,.28);
+}
+.check{background:linear-gradient(135deg,#57E2DB,#7C6CFF);color:#fff;box-shadow:0 10px 22px rgba(87,226,219,.22)}
+.table, .rows, .matrix-box, .insight, .timeline-item, .data-card, .blueprint-block, .step-card{
+  border-radius:16px;
+}
+.table-row:nth-child(odd), .row:nth-child(odd){background:#FBFDFE}
+.status-good{background:var(--green-soft);color:#0E8F56}
+.status-warn{background:var(--amber-soft);color:#B66B00}
+.status-bad{background:var(--coral-soft);color:#D43A50}
+.notice, .callout, .insight{
+  background:linear-gradient(135deg, rgba(87,226,219,.09), rgba(255,255,255,.98));
+  border:1px solid rgba(87,226,219,.18);
+}
+.blueprint .card:first-child{
+  background:linear-gradient(180deg, #FFFFFF 0%, #F8FCFD 100%);
+}
+.blueprint .card:last-child{
+  background:linear-gradient(180deg, #0C1728 0%, #12233A 100%);
+  color:#ECF5FF;
+  border-color:rgba(87,226,219,.16);
+}
+.blueprint .card:last-child .card-title p,
+.blueprint .card:last-child p,
+.blueprint .card:last-child li,
+.blueprint .card:last-child .label{color:#B7C9DB}
+.timeline .item,.timeline-item,.step,.step-card{
+  background:linear-gradient(180deg, #FFFFFF 0%, #F8FBFE 100%);
+  border:1px solid #DCE7F0;
+}
+.metric-accent-cyan{background:linear-gradient(135deg, rgba(87,226,219,.12), rgba(255,255,255,.96))}
+.metric-accent-violet{background:linear-gradient(135deg, rgba(124,108,255,.10), rgba(255,255,255,.96))}
+.metric-accent-green{background:linear-gradient(135deg, rgba(20,184,106,.10), rgba(255,255,255,.96))}
+.metric-accent-coral{background:linear-gradient(135deg, rgba(240,78,98,.08), rgba(255,255,255,.96))}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:rgba(15,23,42,.05)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg, rgba(28,58,96,.35), rgba(87,226,219,.55));border-radius:999px;border:3px solid transparent;background-clip:padding-box}
+@media (max-width: 1100px){
+  body{background:#F4F9FC}
+  .topbar{background:#0C1728}
+  .sidebar{background:#0E1A2B}
+}
+
+
+.brand-logo{display:flex;align-items:center;padding-right:0;transition:transform .18s ease,opacity .18s ease}.brand-logo:hover{transform:translateY(-1px);opacity:.98}.brand-logo-svg{display:flex;align-items:center;line-height:0}.brand-logo-svg svg{display:block;height:32px;width:auto;max-width:168px}
+.topbar{position:sticky;top:0;z-index:40;padding:14px 26px;min-height:78px}
+.workspace{padding:26px 28px 34px}
+.header-card{padding:24px 26px;border-radius:24px}
+.blueprint-tabs{margin-top:14px}
+.tab-chip{padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#dbe7f3;font-weight:600}
+.tab-chip.active{background:linear-gradient(135deg, rgba(87,226,219,.22), rgba(124,108,255,.20));border-color:rgba(87,226,219,.24);color:#fff;box-shadow:0 12px 24px rgba(15,23,42,.18)}
+.tab-chip{transition:transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease}
+.tab-chip:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(15,23,42,.12)}
+.blueprint{grid-template-columns:minmax(0,1.02fr) minmax(360px,.98fr);align-items:start}
+.blueprint .card{scroll-margin-top:102px;min-width:0}
+.blueprint-screen{padding-top:2px}
+.blueprint-left .step{background:linear-gradient(180deg,#ffffff 0%,#f8fbfe 100%);border:1px solid #dce7f0;border-radius:16px;padding:16px 18px;box-shadow:0 10px 22px rgba(12,24,41,.05)}
+.blueprint-left .steps{gap:14px}
+.blueprint-left .step-num{background:linear-gradient(135deg, rgba(87,226,219,.22), rgba(124,108,255,.14));color:#163656;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.blueprint-right{position:sticky;top:96px;align-self:start}
+.blueprint-right .terminal{min-height:560px;padding:20px 20px 18px;border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 22px 42px rgba(8,15,31,.2)}
+.blueprint-right .terminal pre{white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.72;color:#eaf2fb}
+.blueprint-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.blueprint-stat{padding:14px 16px;border-radius:16px;background:linear-gradient(180deg,#ffffff 0%,#f8fbfe 100%);border:1px solid #dce7f0;box-shadow:0 10px 24px rgba(12,24,41,.05)}
+.blueprint-stat .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7a8ea6;margin-bottom:6px}
+.blueprint-stat .v{font-size:24px;font-weight:800;letter-spacing:-.03em;color:#08111e}
+.blueprint-stat .s{margin-top:6px;font-size:12px;color:#5d728a;line-height:1.45}
+.blueprint-hero{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px}
+.blueprint-hero h3{font-size:22px;line-height:1.15;letter-spacing:-.04em;margin-bottom:6px}
+.blueprint-hero p{font-size:13px;color:#62758b;line-height:1.6}
+.blueprint-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(87,226,219,.12);border:1px solid rgba(87,226,219,.24);color:#173656;font-size:12px;font-weight:700}
+.blueprint-tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.blueprint-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#8eced0;margin-bottom:10px}
+.blueprint-kicker::before{content:'';width:18px;height:2px;background:linear-gradient(90deg,#57E2DB,#7C6CFF);transform:skewX(-20deg)}
+.card-dark .blueprint-kicker{color:#98cfd1}
+.blueprint-right .card-title{margin-bottom:12px}
+@media (max-width: 1180px){.blueprint{grid-template-columns:1fr}.blueprint-right{position:relative;top:auto}.blueprint-right .terminal{min-height:420px}.blueprint-meta{grid-template-columns:1fr}}
+
+
+.workspace .card, .priority, .connector, .choice, .blueprint-stat, .timeline-item, .step{transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease}
+.workspace .card:hover, .priority:hover, .connector:hover, .choice:hover, .blueprint-stat:hover, .timeline-item:hover, .step:hover{transform:translateY(-2px);box-shadow:0 18px 34px rgba(12,24,41,.10)}
+.btn:focus-visible,.tab-chip:focus-visible,.module-btn:focus-visible{outline:2px solid rgba(87,226,219,.75);outline-offset:2px}
+.workspace{scroll-behavior:smooth}
+.status-pulse{position:relative}
+.status-pulse::after{content:'';position:absolute;inset:-3px;border-radius:999px;border:1px solid rgba(87,226,219,.24);animation:pulseRing 2.4s ease-out infinite}
+@keyframes pulseRing{0%{opacity:.8;transform:scale(.96)}70%{opacity:0;transform:scale(1.08)}100%{opacity:0}}
+.blueprint-screen.active{animation:fadeInUp .22s ease}
+.view.active{animation:fadeInUp .24s ease}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
+</head>
+<body>
+<div class="bg-grid"><div class="bg-orb bg-orb-1"></div><div class="bg-orb bg-orb-2"></div><div class="bg-orb bg-orb-3"></div></div>
+<div class="bg-dots"></div>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <a class="brand-logo" href="#overview" onclick="showView('overview'); return false;" aria-label="naveIQ logo">
+  <span class="brand-logo-svg">
+    <svg width="1378px" height="332px" viewBox="0 0 1378 332" version="1.1" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;" role="img" aria-hidden="true" preserveAspectRatio="xMinYMid meet">
+      <g transform="matrix(1,0,0,1,-1944.938889,-879.872517)">
+        <g transform="matrix(2.956882,0,0,1.855941,-1383.337445,-1689.36507)">
+          <rect x="1406.709" y="1384.332" width="19.494" height="143.817" style="fill:white;fill-rule:nonzero;"/>
+        </g>
+        <g transform="matrix(1.12555,0,0,0.713413,216.804822,194.20467)">
+          <path d="M2597.287,1325.843C2581.517,1330.259 2567.996,1334.719 2550.298,1334.719C2448.404,1334.719 2377.479,1257.799 2377.479,1147.914C2377.479,1038.529 2448.904,961.11 2550.797,961.11C2653.19,961.11 2724.615,1038.029 2724.615,1147.914C2724.615,1188.223 2716.838,1216.734 2699.608,1246.034L2659.31,1224.287C2667.441,1204.929 2673.169,1172.839 2673.169,1147.914C2673.169,1064.002 2624.22,1008.56 2550.797,1008.56C2477.374,1008.56 2428.925,1064.002 2428.925,1147.914C2428.925,1231.826 2477.374,1287.768 2550.797,1287.768C2558.988,1287.768 2564.216,1289.165 2571.749,1287.791L2597.287,1325.843Z" style="fill:white;"/>
+        </g>
+        <g transform="matrix(0.324593,-0.407946,0.41326,0.328821,1540.712262,1439.543771)">
+          <path d="M2559.388,2287.665L2418.754,2190.571L2417.452,1958.318L2488.704,2007.759L2559.388,2287.665Z" style="fill:rgb(87,226,219);stroke:rgb(87,226,219);stroke-width:15.88px;"/>
+        </g>
+        <g transform="matrix(1.140626,0,0,1.140626,1489.572484,-1115.020211)">
+          <g transform="matrix(1,0,0,0.677246,0,643.362222)">
+            <path d="M423.21,1978L423.21,1890.053C423.21,1852.163 442.677,1827.135 477.091,1827.135C504.9,1827.135 522.628,1841.039 522.628,1880.32L522.628,1978L546.614,1978L546.614,1875.106C546.614,1832.697 527.495,1805.235 481.262,1805.235C456.929,1805.235 434.682,1817.402 423.558,1838.954L420.082,1809.754L399.225,1809.754L399.225,1978L423.21,1978Z" style="fill:white;fill-rule:nonzero;"/>
+          </g>
+          <g transform="matrix(1,0,0,0.656857,0,680.169013)">
+            <path d="M642.903,1982.171C671.408,1982.171 694.351,1969.657 704.779,1948.453L707.908,1978L728.069,1978L728.069,1869.196C728.069,1824.702 699.565,1805.235 660.632,1805.235C619.266,1805.235 591.456,1827.135 591.456,1861.201L613.356,1861.201C613.356,1838.606 630.737,1825.397 659.937,1825.397C684.617,1825.397 704.431,1835.825 704.431,1868.849L704.431,1874.411L648.813,1878.93C609.532,1882.058 585.894,1901.525 585.894,1932.462C585.894,1962.01 607.099,1982.171 642.903,1982.171ZM648.465,1962.705C625.523,1962.705 610.228,1952.276 610.228,1931.767C610.228,1912.996 623.089,1899.091 654.722,1896.31L704.431,1892.487L704.431,1901.525C704.431,1938.024 683.922,1962.705 648.465,1962.705Z" style="fill:white;fill-rule:nonzero;"/>
+          </g>
+          <g transform="matrix(1,0,0,0.695436,0,607.381455)">
+            <path d="M816.016,1978L840.001,1978L909.872,1809.754L885.191,1809.754L841.044,1918.21C836.178,1930.377 831.659,1941.5 828.53,1952.972C825.402,1941.848 820.883,1930.377 816.364,1918.21L772.912,1809.754L747.188,1809.754L816.016,1978Z" style="fill:white;fill-rule:nonzero;"/>
+          </g>
+          <g transform="matrix(1,0,0,0.659402,0,675.574187)">
+            <path d="M1001.295,1982.171C1040.923,1982.171 1066.994,1963.053 1076.032,1927.596L1053.09,1927.596C1046.833,1949.843 1029.104,1961.662 1001.643,1961.662C965.491,1961.662 943.939,1938.024 942.2,1897.006L1076.032,1897.006L1076.032,1885.187C1076.032,1837.563 1045.095,1805.235 999.557,1805.235C951.586,1805.235 918.91,1841.387 918.91,1893.877C918.91,1946.715 951.934,1982.171 1001.295,1982.171ZM999.557,1825.744C1031.19,1825.744 1052.047,1847.297 1052.047,1879.625L942.896,1879.625C947.067,1846.601 967.924,1825.744 999.557,1825.744Z" style="fill:white;fill-rule:nonzero;"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </span>
+</a>
+      <div class="brand-copy">
+        <h1>Retention Orchestration Workspace</h1>
+        <p>Glowbar Labs · Shopify · Klaviyo</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="pill status-pulse"><span class="live-dot"></span> Shopify + Klaviyo connected</div>
+      <div class="pill mono">Health 61 / 100</div>
+      <button class="btn btn-secondary" onclick="showView('onboarding')">Onboarding</button>
+      <button class="btn btn-primary" onclick="showView('overview')">Executive overview</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <aside class="sidebar">
+      <div id="sidebarAccountBlock" style="display:none;">
+        <div class="section-label">Account overview</div>
+        <div class="account-card">
+        <div class="account-top">
+          <div>
+            <h2>Glowbar Labs</h2>
+            <p>Beauty DTC brand · Shopify · Klaviyo · US market</p>
+          </div>
+          <div class="score-badge">Health 61 / 100</div>
+        </div>
+        <div class="account-metrics">
+          <div class="account-metric"><div class="k">30D revenue</div><div class="v">$428k</div><div class="s">26% from repeat customers</div></div>
+          <div class="account-metric"><div class="k">Time to 2nd order</div><div class="v">47 days</div><div class="s">Target window: 28–35 days</div></div>
+          <div class="account-metric"><div class="k">Flow revenue share</div><div class="v">18%</div><div class="s">Below category benchmark</div></div>
+          <div class="account-metric"><div class="k">Main opportunity</div><div class="v">2nd purchase</div><div class="s">First-time buyer progression leak</div></div>
+        </div>
+        </div>
+      </div>
+
+      <div class="section-label">Navigation</div>
+      <div class="module-list">
+        <button class="module-btn active" data-view="onboarding" onclick="showView('onboarding', this)"><div class="module-num">↗</div><div><div class="module-title">Onboarding flow</div><div class="module-desc">Clickable setup experience for the first paid-account activation.</div></div></button>
+        <button class="module-btn" data-view="overview" onclick="showView('overview', this)"><div class="module-num">0</div><div><div class="module-title">Executive overview</div><div class="module-desc">Key signals, priorities, revenue impact, and next actions.</div></div></button>
+        <button class="module-btn" data-view="integrations" onclick="showView('integrations', this)"><div class="module-num">1</div><div><div class="module-title">Integrations & Data Readiness</div><div class="module-desc">Validate core Shopify and Klaviyo signals.</div></div></button>
+        <button class="module-btn" data-view="lifecycle" onclick="showView('lifecycle', this)"><div class="module-num">2</div><div><div class="module-title">Lifecycle Coverage & Gap Detection</div><div class="module-desc">Find missing lifecycle moments and leakage zones.</div></div></button>
+        <button class="module-btn" data-view="patterns" onclick="showView('patterns', this)"><div class="module-num">3</div><div><div class="module-title">Retention Pattern Diagnostics</div><div class="module-desc">Read segments, timing windows, and repeat-purchase friction.</div></div></button>
+        <button class="module-btn" data-view="activation" onclick="showView('activation', this)"><div class="module-num">4</div><div><div class="module-title">Activation Architecture Intelligence</div><div class="module-desc">Assess whether Klaviyo setup matches current business reality.</div></div></button>
+        <button class="module-btn" data-view="priorities" onclick="showView('priorities', this)"><div class="module-num">5</div><div><div class="module-title">Priority & Decision Engine</div><div class="module-desc">Three main priorities, revenue upside, and what to do next.</div></div></button>
+        <button class="module-btn" data-view="blueprints" onclick="showView('blueprints', this)"><div class="module-num">6</div><div><div class="module-title">Orchestration Blueprint Engine</div><div class="module-desc">Implementation-ready blueprints for the top 3 priorities.</div></div></button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <section class="view active" id="onboarding">
+        <div class="header-card onboarding-card">
+          <div class="view-title">
+            <div>
+              <div class="section-label">Clickable flow</div>
+              <h2>Paid account onboarding</h2>
+              <p>Set business context, connect the stack, confirm the commercial focus, and reach the first orchestration view.</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-secondary" onclick="prevOnboardingStep()">Back</button>
+              <button class="btn btn-primary" onclick="nextOnboardingStep()">Next step</button>
+            </div>
+          </div>
+          <div class="progress-top">
+            <div class="flow-steps">
+              <div class="flow-pill active" data-step-pill="1">1. Business context</div>
+              <div class="flow-pill" data-step-pill="2">2. Connect stack</div>
+              <div class="flow-pill" data-step-pill="3">3. Confirm focus</div>
+              <div class="flow-pill" data-step-pill="4">4. First orchestration view</div>
+            </div>
+            <div class="progress-track"><span id="progressFill"></span></div>
+          </div>
+        </div>
+
+        <div class="onboarding-grid">
+          <div>
+            <div class="card onboarding-step active" data-step="1">
+              <div class="card-title"><div><h3>Step 1 — Brand and business context</h3><p>Capture only the minimum inputs needed to make downstream recommendations feel specific.</p></div><span class="signal"><span class="dot info"></span> 90 seconds</span></div>
+              <div class="form-grid">
+                <div class="field"><label>Brand name</label><input value="Glowbar Labs"></div>
+                <div class="field"><label>Primary vertical</label><select><option selected>Beauty & skincare</option></select></div>
+                <div class="field"><label>Annual revenue range</label><select><option selected>$5M–$15M</option></select></div>
+                <div class="field"><label>Primary market</label><select><option selected>United States</option></select></div>
+                <div class="field"><label>Repeat purchase dynamic</label><select><option selected>High — replenishment + routine</option></select></div>
+                <div class="field"><label>Main growth concern</label><select><option selected>Weak second-order progression</option></select></div>
+              </div>
+            </div>
+
+            <div class="card onboarding-step" data-step="2">
+              <div class="card-title"><div><h3>Step 2 — Connect the stack</h3><p>Paid value starts where real data becomes available. The product frames integrations around decision confidence, not API complexity.</p></div><span class="signal"><span class="dot good"></span> Connected</span></div>
+              <div class="connector-list">
+                <div class="connector active"><div><h4>Shopify</h4><p>Orders, customers, products, first order date, last order date, order count, category history, discount usage.</p></div><div class="check">✓</div></div>
+                <div class="connector active"><div><h4>Klaviyo</h4><p>Flows, campaigns, profile properties, key events, list health, automation coverage, segmentation objects.</p></div><div class="check">✓</div></div>
+                <div class="connector"><div><h4>Optional data source later</h4><p>Recharge, loyalty app, SMS provider, or review platform. Not required for V1 recommendation quality.</p></div><div class="check"></div></div>
+              </div>
+            </div>
+
+            <div class="card onboarding-step" data-step="3">
+              <div class="card-title"><div><h3>Step 3 — Confirm business focus</h3><p>The user chooses where the product should emphasize decision logic for the first pass.</p></div><span class="signal"><span class="dot warn"></span> Focus lens selected</span></div>
+              <div class="choice-list">
+                <div class="choice active"><div><h4>Second purchase acceleration</h4><p>Use when first-time buyers do not progress to a healthy repeat cadence fast enough.</p></div><div class="check">✓</div></div>
+                <div class="choice"><div><h4>Reactivation efficiency</h4><p>Use when dormant customers receive broad discount pressure but segment-specific logic is missing.</p></div><div class="check"></div></div>
+                <div class="choice"><div><h4>Replenishment timing</h4><p>Use when repeatable products exist but lifecycle timing is not translated into automation design.</p></div><div class="check"></div></div>
+              </div>
+            </div>
+
+            <div class="card onboarding-step" data-step="4">
+              <div class="card-title"><div><h3>Step 4 — Launch first analysis</h3><p>Onboarding ends with connection deployment. The first orchestration view appears only after naveIQ scans the connected data and evaluates the initial patterns.</p></div><span class="signal"><span class="dot warn"></span> Awaiting deploy</span></div>
+              <div class="scan-shell">
+                <div class="deploy-box">
+                  <h4>Deploy connections and start first scan</h4>
+                  <p>naveIQ will validate synced Shopify order history, inspect current Klaviyo architecture, and score the first recommendation set against the selected business focus.</p>
+                  <div class="priority-meta"><span class="tag">Estimated scan time: ~45 sec</span><span class="tag">Confidence target: high</span><span class="tag">Output: executive overview + top 3 priorities</span></div>
+                  <div class="scan-actions">
+                    <button class="btn btn-primary" id="deployBtn" onclick="deployConnections()">Deploy connections</button>
+                    
+                  </div>
+                </div>
+                <div class="scan-status" id="scanStatus">
+                  <div>
+                    <strong>Scan not started</strong>
+                    <p>Recommendations remain locked until the first analysis run finishes.</p>
+                  </div>
+                  <span class="signal"><span class="dot warn"></span> No analysis yet</span>
+                </div>
+                <div class="post-analysis-cta" id="postAnalysisCta" style="display:none;">
+                  <button class="btn btn-primary" id="openOverviewBtn" onclick="showView('overview')">Go to executive overview</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="card-title"><div><h3>Account snapshot</h3><p>Initial scan after connection.</p></div></div>
+              <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr);margin-top:0">
+                <div class="kpi"><div class="label">Connected profiles</div><div class="value">42.2k</div><div class="delta good">Shopify sync healthy</div></div>
+                <div class="kpi"><div class="label">Active flows</div><div class="value">12</div><div class="delta warn">Key gap in repeat conversion</div></div>
+                <div class="kpi"><div class="label">Time to 2nd order</div><div class="value">47 days</div><div class="delta warn">Target: 28–35 days</div></div>
+                <div class="kpi"><div class="label">Estimated upside</div><div class="value">+$67k</div><div class="delta good">Across top 3 priorities</div></div>
+              </div>
+            </div>
+            <div class="card" style="margin-top:18px;">
+              <div class="card-title"><div><h3>What becomes available after onboarding</h3><p>The first analysis unlocks decision-ready views instead of generic setup confirmation.</p></div></div>
+              <div class="mini-list">
+                <div class="mini-item"><div class="mini-num">1</div><div><h4>Executive overview</h4><p>Top patterns, revenue upside, and the three most urgent orchestration decisions.</p></div></div>
+                <div class="mini-item"><div class="mini-num">2</div><div><h4>Architecture diagnosis</h4><p>Lifecycle gaps, segment friction, and activation mismatches across Shopify and Klaviyo.</p></div></div>
+                <div class="mini-item"><div class="mini-num">3</div><div><h4>Blueprint outputs</h4><p>Copy/paste-ready orchestration blueprints only after analysis confirms a real business opportunity.</p></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="overview">
+        <div class="header-card">
+          <div class="view-title">
+            <div>
+              <div class="section-label">Executive cockpit</div>
+              <h2>What naveIQ sees right now</h2>
+              <p>A live summary of the biggest retention opportunities, current gaps, and next actions.</p>
+            </div>
+            <div class="header-actions"><button class="btn btn-secondary" onclick="showView('blueprints')">Open blueprints</button><button class="btn btn-primary" onclick="showView('priorities')">See top priorities</button></div>
+          </div>
+          <div class="meta-row"><span class="meta-chip">Shopify data confidence: High</span><span class="meta-chip">Klaviyo architecture confidence: Medium-high</span><span class="meta-chip">Update timestamp: Today · 09:42</span></div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="label">Overall health</div><div class="value">61 / 100</div><div class="delta warn">Main drag: progression into second purchase</div></div>
+          <div class="kpi"><div class="label">Estimated upside in queue</div><div class="value">+$67k</div><div class="delta good">Across current top 3 priorities</div></div>
+          <div class="kpi"><div class="label">Lifecycle coverage</div><div class="value">68%</div><div class="delta warn">Strong capture, weaker conversion and reactivation logic</div></div>
+          <div class="kpi"><div class="label">Tool-to-business fit</div><div class="value">57%</div><div class="delta bad">Klaviyo is not orchestrated around the biggest current revenue leaks</div></div>
+        </div>
+        <div class="hero-grid">
+          <div class="card">
+            <div class="card-title"><div><h3>Top 3 priorities to act on now</h3><p>These are not generic workflow ideas. Each priority exists because a business pattern intersects with an architecture gap.</p></div></div>
+            <div class="priority-list">
+              <div class="priority"><div class="priority-main"><div class="priority-rank">1</div><div><h4>Fix first-to-second purchase progression</h4><p>First-time buyers are not moving into repeat purchase fast enough, and there is no dedicated orchestration to close that window.</p><div class="priority-meta"><span class="tag">Impact: High</span><span class="tag">Urgency: High</span><span class="tag">Feasibility: High</span></div></div></div><div class="impact-box"><div class="n">+$29k</div><div class="t">90-day impact</div></div></div>
+              <div class="priority"><div class="priority-main"><div class="priority-rank">2</div><div><h4>Replace generic win-back with category-specific dormant customer reactivation</h4><p>Dormant repeat customers are receiving broad discount pressure, but historical purchase patterns suggest more profitable segment-specific orchestration.</p><div class="priority-meta"><span class="tag">Impact: Medium-high</span><span class="tag">Urgency: Medium</span><span class="tag">Feasibility: Medium-high</span></div></div></div><div class="impact-box"><div class="n">+$21k</div><div class="t">90-day impact</div></div></div>
+              <div class="priority"><div class="priority-main"><div class="priority-rank">3</div><div><h4>Activate replenishment timing for high-repeat skincare SKUs</h4><p>Shopify order behavior suggests clear replenishment windows, but Klaviyo has no timing-based replenishment logic for qualifying product families.</p><div class="priority-meta"><span class="tag">Impact: Medium</span><span class="tag">Urgency: Medium</span><span class="tag">Feasibility: High</span></div></div></div><div class="impact-box"><div class="n">+$17k</div><div class="t">90-day impact</div></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><div><h3>Revenue leak summary</h3><p>Where current value is being left on the table.</p></div></div>
+            <div class="insight-list">
+              <div class="insight"><h4>Repeat conversion gap</h4><p>First-time buyers are not being actively moved into a second order during the healthiest conversion window.</p></div>
+              <div class="insight"><h4>Broad dormant treatment</h4><p>Dormant repeat buyers are grouped together instead of reactivated through prior category intent.</p></div>
+              <div class="insight"><h4>Missing timing-led replenishment</h4><p>Routine skincare products show repeat potential, but current orchestration still relies too heavily on broad campaign sends.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="integrations">
+        <div class="header-card"><div class="view-title"><div><div class="section-label">Module 1</div><h2>Integrations & Data Readiness</h2><p>Connected source quality and readiness for reliable recommendations.</p></div></div></div>
+        <div class="two-col">
+          <div class="card"><div class="card-title"><div><h3>Connected sources</h3><p>Source coverage used in the current decision model.</p></div></div><div class="insight-list"><div class="insight"><h4>Shopify connected</h4><p>Orders, order count, first order date, last order date, product line items, discounts, customer geography, and top category history available.</p></div><div class="insight"><h4>Klaviyo connected</h4><p>Flows, campaigns, lists, segments, and essential event objects available. Enough to evaluate orchestration coverage and implementation readiness.</p></div><div class="insight"><h4>Confidence note</h4><p>Recommendation confidence is high for first-to-second purchase and replenishment logic. It is medium-high for reactivation because category history is clear, but margin layer is not yet connected.</p></div></div></div>
+          <div class="card"><div class="card-title"><div><h3>Data readiness scoring</h3><p>Illustrative readiness dimensions.</p></div></div><div class="score-list"><div class="score-row"><div class="s-label">Customer history depth</div><div class="bar"><span style="width:88%"></span></div><div class="s-value">88 / 100</div></div><div class="score-row"><div class="s-label">Order event usability</div><div class="bar"><span style="width:92%"></span></div><div class="s-value">92 / 100</div></div><div class="score-row"><div class="s-label">Product/category mapping</div><div class="bar"><span style="width:74%"></span></div><div class="s-value">74 / 100</div></div><div class="score-row"><div class="s-label">CDP architecture visibility</div><div class="bar"><span style="width:79%"></span></div><div class="s-value">79 / 100</div></div></div></div>
+        </div>
+      </section>
+
+      <section class="view" id="lifecycle">
+        <div class="header-card"><div class="view-title"><div><div class="section-label">Module 2</div><h2>Lifecycle Coverage & Gap Detection</h2><p>Coverage across the lifecycle moments that matter most for retention growth.</p></div></div></div>
+        <div class="two-col">
+          <div class="card"><div class="card-title"><div><h3>Coverage map</h3><p>Illustrative lifecycle dimensions.</p></div></div><div class="metric-table"><div class="metric-row"><div class="m-label">Welcome / capture</div><div class="bar"><span style="width:82%"></span></div><div class="m-value">Healthy</div></div><div class="metric-row"><div class="m-label">Browse / cart recovery</div><div class="bar"><span style="width:77%"></span></div><div class="m-value">Healthy</div></div><div class="metric-row"><div class="m-label">First-to-second purchase</div><div class="bar"><span style="width:28%"></span></div><div class="m-value">Missing</div></div><div class="metric-row"><div class="m-label">Post-purchase education</div><div class="bar"><span style="width:63%"></span></div><div class="m-value">Partial</div></div><div class="metric-row"><div class="m-label">Replenishment</div><div class="bar"><span style="width:36%"></span></div><div class="m-value">Weak</div></div><div class="metric-row"><div class="m-label">Dormant reactivation</div><div class="bar"><span style="width:44%"></span></div><div class="m-value">Too generic</div></div></div></div>
+          <div class="card"><div class="card-title"><div><h3>Leakage interpretation</h3><p>Why these gaps matter commercially.</p></div></div><div class="insight-list"><div class="insight"><h4>Gap 1 — Progression leak after first order</h4><p>Customers are captured and welcomed, but the system does not actively engineer the second purchase moment.</p></div><div class="insight"><h4>Gap 2 — Reactivation pressure is broad, not precise</h4><p>A generic dormant campaign exists, but category-specific re-entry paths are missing, lowering relevance and efficiency.</p></div><div class="insight"><h4>Gap 3 — Product routine is not translated into timing</h4><p>High-repeat products imply replenishment windows, yet the architecture relies on general newsletters instead of lifecycle timing.</p></div></div></div>
+        </div>
+      </section>
+
+      <section class="view" id="patterns">
+        <div class="header-card"><div class="view-title"><div><div class="section-label">Module 3</div><h2>Retention Pattern Diagnostics</h2><p>Customer behavior patterns that should shape the next orchestration moves.</p></div></div></div>
+        <div class="three-col">
+          <div class="card"><div class="card-title"><div><h3>Customer timing</h3><p>Signals creating Priority #1 and #3.</p></div></div><div class="insight-list"><div class="insight"><h4>Median time to second order: 47 days</h4><p>Expected healthy window for similar products is closer to 28–35 days.</p></div><div class="insight"><h4>Best category repeat potential</h4><p>Cleanser, toner, and serum bundles show the strongest repeat pattern.</p></div></div></div>
+          <div class="card"><div class="card-title"><div><h3>Dormant repeat cluster</h3><p>Signals creating Priority #2.</p></div></div><div class="insight-list"><div class="insight"><h4>8,420 dormant repeat buyers</h4><p>Customers with 2+ historical orders and no purchase in 95+ days.</p></div><div class="insight"><h4>Generic reactivation underperforms</h4><p>Current broad campaign likely compresses relevance by mixing low-intent and high-potential profiles.</p></div></div></div>
+          <div class="card"><div class="card-title"><div><h3>Projected pattern value</h3><p>Directional upside zones from current patterns.</p></div></div><div class="metric-table"><div class="metric-row"><div class="m-label">2nd order acceleration</div><div class="bar"><span style="width:74%"></span></div><div class="m-value">High</div></div><div class="metric-row"><div class="m-label">Category-specific win-back</div><div class="bar"><span style="width:58%"></span></div><div class="m-value">Med-high</div></div><div class="metric-row"><div class="m-label">Replenishment timing</div><div class="bar"><span style="width:46%"></span></div><div class="m-value">Medium</div></div></div></div>
+        </div>
+      </section>
+
+      <section class="view" id="activation">
+        <div class="header-card"><div class="view-title"><div><div class="section-label">Module 4</div><h2>Activation Architecture Intelligence</h2><p>How well the current activation setup supports the most important business goals.</p></div></div></div>
+        <div class="matrix">
+          <div class="card"><div class="card-title"><div><h3>Architecture fit assessment</h3><p>Illustrative interpretation of current Klaviyo account.</p></div></div><div class="insight-list"><div class="insight"><h4>What the account does well</h4><p>Capture, welcome, and standard ecommerce recovery patterns are present and reasonably healthy.</p></div><div class="insight"><h4>What the account does not yet solve</h4><p>The most valuable next actions are not orchestrated: second-purchase acceleration, segmented reactivation, and timing-led replenishment.</p></div><div class="insight"><h4>Why this matters</h4><p>The stack is underutilized not because features are missing, but because human prioritization and orchestration design have not caught up with the business pattern.</p></div></div></div>
+          <div class="card"><div class="card-title"><div><h3>Current activation gaps</h3><p>What is missing from the live account today.</p></div></div><div class="insight-list"><div class="insight"><h4>No dedicated second-order program</h4><p>There is no conversion flow specifically built to accelerate first-time buyers into repeat purchase.</p></div><div class="insight"><h4>Dormant logic is too broad</h4><p>Existing reactivation treats dormant repeat buyers as one audience instead of adapting by category and lapse depth.</p></div><div class="insight"><h4>Replenishment is not timed</h4><p>High-repeat product families are not translated into timing-based lifecycle automation.</p></div></div></div>
+        </div>
+      </section>
+
+      <section class="view" id="priorities">
+        <div class="header-card"><div class="view-title"><div><div class="section-label">Module 5</div><h2>Priority & Decision Engine</h2><p>The next actions ranked by business value, urgency, and feasibility.</p></div><div class="header-actions"><button class="btn btn-secondary" onclick="showView('blueprints')">Open detailed blueprint screens</button></div></div></div>
+        <div class="priority-list">
+          <div class="priority"><div class="priority-main"><div class="priority-rank">1</div><div><h4>Build a first-to-second purchase orchestration for first-time buyers</h4><p>Observed pattern: slow repeat progression. Missing orchestration: no dedicated conversion program after first purchase. Recommended action: create a 3-email + optional SMS branch flow triggered around day 21–35 for qualifying first-time buyers.</p><div class="priority-meta"><span class="tag">Impact: High</span><span class="tag">Confidence: High</span><span class="tag">Next: Blueprint 1</span></div></div></div><div class="impact-box"><div class="n">+$29k</div><div class="t">Expected 90-day impact</div></div></div>
+          <div class="priority"><div class="priority-main"><div class="priority-rank">2</div><div><h4>Replace broad dormant-customer win-back with category-specific reactivation</h4><p>Observed pattern: 8,420 dormant repeat buyers handled with one generic discount mechanic. Missing orchestration: category-aware re-entry logic. Recommended action: create dormant reactivation branches based on prior purchase cluster and lapse depth.</p><div class="priority-meta"><span class="tag">Impact: Medium-high</span><span class="tag">Confidence: Medium-high</span><span class="tag">Next: Blueprint 2</span></div></div></div><div class="impact-box"><div class="n">+$21k</div><div class="t">Expected 90-day impact</div></div></div>
+          <div class="priority"><div class="priority-main"><div class="priority-rank">3</div><div><h4>Launch replenishment orchestration for qualifying skincare routines</h4><p>Observed pattern: routine-based products show repeat timing potential. Missing orchestration: no product-family timing flow. Recommended action: deploy replenishment logic with dynamic product-family branches and soft urgency messaging.</p><div class="priority-meta"><span class="tag">Impact: Medium</span><span class="tag">Confidence: High</span><span class="tag">Next: Blueprint 3</span></div></div></div><div class="impact-box"><div class="n">+$17k</div><div class="t">Expected 90-day impact</div></div></div>
+        </div>
+        <div class="two-col" style="margin-top:18px;">
+          <div class="card"><div class="card-title"><div><h3>What to do after the top 3</h3><p>Illustrative next-step queue once the immediate orchestration priorities are scoped.</p></div></div><div class="steps"><div class="step"><div class="step-num">4</div><div><h4>Refine post-purchase education by product family</h4><p>Use usage and routine education to lift confidence before the repurchase window.</p></div></div><div class="step"><div class="step-num">5</div><div><h4>Introduce engaged-subscriber conversion branches</h4><p>High engagement / low purchase subscribers should receive a conversion-oriented nurture path instead of more newsletters.</p></div></div><div class="step"><div class="step-num">6</div><div><h4>Review campaign-flow balance</h4><p>Reduce pressure on broad campaigns once lifecycle flows absorb a larger share of repeat revenue generation.</p></div></div></div></div>
+          <div class="card"><div class="card-title"><div><h3>Decision logic summary</h3><p>How the engine ranks opportunities.</p></div></div><div class="score-list"><div class="score-row"><div class="s-label">Business impact potential</div><div class="bar"><span style="width:86%"></span></div><div class="s-value">Most weighted</div></div><div class="score-row"><div class="s-label">Urgency of current leak</div><div class="bar"><span style="width:77%"></span></div><div class="s-value">High</div></div><div class="score-row"><div class="s-label">Implementation feasibility</div><div class="bar"><span style="width:72%"></span></div><div class="s-value">Important</div></div><div class="score-row"><div class="s-label">Data confidence</div><div class="bar"><span style="width:82%"></span></div><div class="s-value">Guardrail</div></div></div></div>
+        </div>
+      </section>
+
+      <section class="view" id="blueprints">
+  <div class="header-card">
+    <div class="view-title">
+      <div>
+        <div class="section-label">Module 6</div>
+        <h2>Orchestration Blueprint Engine</h2>
+        <p>Implementation-ready blueprints that turn business signals and lifecycle gaps into Klaviyo-ready orchestration guidance.</p>
+      </div>
+    </div>
+    <div class="blueprint-tabs">
+      <button class="tab-chip active" onclick="showBlueprint('bp1', this)">Priority #1</button>
+      <button class="tab-chip" onclick="showBlueprint('bp2', this)">Priority #2</button>
+      <button class="tab-chip" onclick="showBlueprint('bp3', this)">Priority #3</button>
+    </div>
+  </div>
+
+  <div class="blueprint-screen active" id="bp1">
+    <div class="blueprint-meta">
+      <div class="blueprint-stat"><div class="k">90-day revenue impact</div><div class="v">+$29k</div><div class="s">Highest priority due to strong second-order gap and healthy implementation feasibility.</div></div>
+      <div class="blueprint-stat"><div class="k">Target audience</div><div class="v">14.2k</div><div class="s">First-time skincare buyers without a repeat purchase inside the healthy window.</div></div>
+      <div class="blueprint-stat"><div class="k">Expected business goal</div><div class="v">2nd order</div><div class="s">Reduce median time to second order and grow repeat revenue contribution.</div></div>
+    </div>
+    <div class="blueprint">
+      <div class="card blueprint-left">
+        <div class="blueprint-kicker">Priority blueprint</div>
+        <div class="blueprint-hero">
+          <div>
+            <h3>Priority #1 — First-to-second purchase acceleration</h3>
+            <p>naveIQ detects a progression leak after the first order and translates it into a guided re-entry path designed around timing, product memory, and conversion intent.</p>
+            <div class="blueprint-tag-row"><span class="tag">Second order</span><span class="tag">First-time buyers</span><span class="tag">AI product recommendations</span></div>
+          </div>
+          <span class="blueprint-pill"><span class="dot good"></span> High confidence</span>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="step-num">T</div><div><h4>Target segment</h4><p>First-time skincare buyers with exactly 1 historical order, no repeat purchase after 21 days, and active email eligibility.</p></div></div>
+          <div class="step"><div class="step-num">G</div><div><h4>Trigger logic</h4><p>Profile enters on day 21 post-purchase. Exit once a second order is placed or suppression / low-intent logic is triggered.</p></div></div>
+          <div class="step"><div class="step-num">S</div><div><h4>Sequence design</h4><p>Usage reinforcement → AI next-step product recommendations → proof-led return reason → selective SMS reminder only for engaged subscribers.</p></div></div>
+          <div class="step"><div class="step-num">K</div><div><h4>Core KPIs</h4><p>Placed order rate, time-to-second-order reduction, revenue per recipient, and unsubscribe protection.</p></div></div>
+        </div>
+      </div>
+      <div class="card card-dark blueprint-right">
+        <div class="blueprint-kicker">Klaviyo output</div>
+        <div class="card-title"><div><h3>Implementation notes</h3><p>Copy/paste-ready structure.</p></div></div>
+        <div class="terminal" style="margin-top:0;background:rgba(255,255,255,.04);border-color:rgba(87,226,219,.14)"><div class="head"><span></span><span></span><span></span></div><pre>Workflow name:
+First-to-Second Purchase Acceleration — Skincare Buyers
+
+Segment:
+Placed Order = 1 over all time
+AND Days since last order >= 21
+AND Has not placed order since flow start
+AND Last ordered category in [Cleanser, Serum, Toner, Bundle]
+
+Flow structure:
+1) Email — confidence + routine continuation
+2) Wait 4 days
+3) Email — AI product recommendation block based on first order
+4) Conditional split: engaged vs low-engaged
+5a) Email — proof + low-friction reason to return
+5b) SMS — reminder for engaged subscribers only
+6) Exit on Placed Order
+
+Content intent:
+- Reinforce product usage confidence
+- Show next-step products matched to first purchase memory
+- Shorten the mental path to a second purchase
+
+Estimated 90-day impact: +$29,000</pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="blueprint-screen" id="bp2">
+    <div class="blueprint-meta">
+      <div class="blueprint-stat"><div class="k">90-day revenue impact</div><div class="v">+$21k</div><div class="s">High-value win-back because current dormant treatment is broad and discount-heavy.</div></div>
+      <div class="blueprint-stat"><div class="k">Target audience</div><div class="v">8.4k</div><div class="s">Dormant repeat buyers with 2+ orders and no purchase in 95+ days.</div></div>
+      <div class="blueprint-stat"><div class="k">Expected business goal</div><div class="v">Reactivation</div><div class="s">Restore relevance before applying discount pressure and reduce discount dependency.</div></div>
+    </div>
+    <div class="blueprint">
+      <div class="card blueprint-left">
+        <div class="blueprint-kicker">Priority blueprint</div>
+        <div class="blueprint-hero">
+          <div>
+            <h3>Priority #2 — Category-specific dormant customer reactivation</h3>
+            <p>naveIQ goes beyond a generic win-back suggestion and designs a segment-aware re-entry path with category memory and lapse-depth logic.</p>
+            <div class="blueprint-tag-row"><span class="tag">Dormant customers</span><span class="tag">Category branches</span><span class="tag">Discount control</span></div>
+          </div>
+          <span class="blueprint-pill"><span class="dot warn"></span> Medium-high confidence</span>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="step-num">O</div><div><h4>Observed pattern</h4><p>8,420 dormant repeat buyers are currently handled by one broad discount-led reactivation flow despite meaningful differences in prior category history and lapse depth.</p></div></div>
+          <div class="step"><div class="step-num">A</div><div><h4>Affected segment logic</h4><p>Repeat buyers with 2+ historical orders, no purchase in 95+ days, split into cleanser-led, serum-led, and bundle-led clusters.</p></div></div>
+          <div class="step"><div class="step-num">M</div><div><h4>Missing orchestration</h4><p>No category-aware branch logic, no value-led re-entry path before discount pressure, and no distinction between 95-day dormant and 140+ day dormant profiles.</p></div></div>
+          <div class="step"><div class="step-num">R</div><div><h4>Recommended blueprint</h4><p>Create a dormant reactivation framework with category-specific message themes, lapse-depth branch logic, and discount only on later branches where required.</p></div></div>
+        </div>
+      </div>
+      <div class="card card-dark blueprint-right">
+        <div class="blueprint-kicker">Klaviyo output</div>
+        <div class="card-title"><div><h3>Blueprint output — Priority #2</h3><p>Copy/paste-ready structure.</p></div></div>
+        <div class="terminal" style="margin-top:0;background:rgba(255,255,255,.04);border-color:rgba(87,226,219,.14)"><div class="head"><span></span><span></span><span></span></div><pre>Workflow name:
+Dormant Repeat Buyer Reactivation — Category Branches
+
+Entry criteria:
+Placed Order >= 2 over all time
+AND Days since last order >= 95
+AND Not currently in active replenishment flow
+
+Conditional splits:
+1) Prior category cluster:
+   - Cleanser-led
+   - Serum-led
+   - Bundle-led
+2) Lapse depth:
+   - 95–139 days
+   - 140+ days
+
+Message sequence:
+Email 1 — category-specific reminder of value / routine fit
+Email 2 — product discovery block aligned to prior category
+Email 3 — softer comeback offer for 95–139 day cluster
+Email 4 — stronger incentive only for 140+ day cluster
+
+Content intent:
+- Restore relevance before offering discounts
+- Use prior purchase memory as the re-entry anchor
+- Avoid one-size-fits-all dormant treatment
+
+KPIs:
+Reactivated customer rate
+Placed order per dormant segment
+Revenue per reactivated profile
+Discount dependency rate
+
+Estimated 90-day impact: +$21,000</pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="blueprint-screen" id="bp3">
+    <div class="blueprint-meta">
+      <div class="blueprint-stat"><div class="k">90-day revenue impact</div><div class="v">+$17k</div><div class="s">Meaningful upside from turning repeat-product behavior into timing-based replenishment logic.</div></div>
+      <div class="blueprint-stat"><div class="k">Target audience</div><div class="v">11.1k</div><div class="s">Customers with product-family purchases where expected depletion timing is predictable.</div></div>
+      <div class="blueprint-stat"><div class="k">Expected business goal</div><div class="v">Replenishment</div><div class="s">Increase reorder frequency while avoiding over-broadcast newsletter pressure.</div></div>
+    </div>
+    <div class="blueprint">
+      <div class="card blueprint-left">
+        <div class="blueprint-kicker">Priority blueprint</div>
+        <div class="blueprint-hero">
+          <div>
+            <h3>Priority #3 — Replenishment orchestration for high-repeat skincare routines</h3>
+            <p>naveIQ translates product-level repeat behavior into timing-based lifecycle design instead of relying on broad campaign sends.</p>
+            <div class="blueprint-tag-row"><span class="tag">Replenishment</span><span class="tag">Timing windows</span><span class="tag">Routine continuity</span></div>
+          </div>
+          <span class="blueprint-pill"><span class="dot good"></span> High confidence</span>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="step-num">P</div><div><h4>Pattern detected</h4><p>Cleanser and serum combinations show strong repeat logic, but customers are mainly re-engaged through broad campaign sends instead of replenishment timing.</p></div></div>
+          <div class="step"><div class="step-num">T</div><div><h4>Target audience</h4><p>Customers with qualifying product-family purchases where average reorder cycle is predictable enough to justify a replenishment window.</p></div></div>
+          <div class="step"><div class="step-num">L</div><div><h4>Lifecycle moment</h4><p>7–10 days before the likely depletion point, with late reminders only if the customer stays inactive.</p></div></div>
+          <div class="step"><div class="step-num">R</div><div><h4>Recommended approach</h4><p>Build a replenishment orchestration with product-family timing branches, regimen continuity messaging, and late-stage urgency only if no order is placed.</p></div></div>
+        </div>
+      </div>
+      <div class="card card-dark blueprint-right">
+        <div class="blueprint-kicker">Klaviyo output</div>
+        <div class="card-title"><div><h3>Blueprint output — Priority #3</h3><p>Copy/paste-ready structure.</p></div></div>
+        <div class="terminal" style="margin-top:0;background:rgba(255,255,255,.04);border-color:rgba(87,226,219,.14)"><div class="head"><span></span><span></span><span></span></div><pre>Workflow name:
+Routine Replenishment Flow — Skincare Families
+
+Entry logic:
+Placed Order where product family in [Cleanser, Serum, Toner]
+AND profile not in recent reorder state
+AND expected depletion window available from product-family rule
+
+Branch logic:
+- Cleanser family: shorter refill cycle
+- Serum family: medium refill cycle
+- Bundle family: sequence by primary product type
+
+Sequence:
+Email 1 — routine continuity reminder before likely depletion
+Email 2 — replenishment recommendation + SKU shortcut
+Email 3 — urgency / convenience cue if no order placed
+Optional SMS — only for high-intent engaged profiles
+
+Content intent:
+- Maintain routine consistency
+- Reduce friction to reorder
+- Use product memory rather than broad promotion
+
+KPIs:
+Replenishment conversion rate
+Repeat revenue from flow
+Time between purchases
+Revenue per qualifying customer
+
+Estimated 90-day impact: +$17,000</pre></div>
+      </div>
+    </div>
+  </div>
+</section>
+    </main>
+  </div>
+</div>
+
+<script>
+let onboardingStep = 1;
+function showView(viewId, btn){
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const activeView = document.getElementById(viewId);
+  if(activeView) activeView.classList.add('active');
+  document.querySelectorAll('.module-btn').forEach(b => b.classList.remove('active'));
+  const targetBtn = btn || document.querySelector(`.module-btn[data-view="${viewId}"]`);
+  if(targetBtn) targetBtn.classList.add('active');
+  const workspace = document.querySelector('.workspace');
+  if(workspace) workspace.scrollTo({top:0, behavior:'smooth'});
+  const sidebarAccountBlock = document.getElementById('sidebarAccountBlock');
+  if(sidebarAccountBlock){
+    sidebarAccountBlock.style.display = viewId === 'onboarding' ? 'none' : 'block';
+  }
+}
+function updateOnboarding(){
+  document.querySelectorAll('.onboarding-step').forEach(el => el.classList.remove('active'));
+  const current = document.querySelector(`.onboarding-step[data-step="${onboardingStep}"]`);
+  if(current) current.classList.add('active');
+  document.querySelectorAll('[data-step-pill]').forEach((pill, idx) => {
+    pill.classList.toggle('active', idx < onboardingStep);
+  });
+  const fill = document.getElementById('progressFill');
+  if(fill) fill.style.width = `${onboardingStep*25}%`;
+}
+function nextOnboardingStep(){
+  onboardingStep = onboardingStep < 4 ? onboardingStep + 1 : 4;
+  updateOnboarding();
+showView('onboarding');
+}
+function prevOnboardingStep(){
+  onboardingStep = onboardingStep > 1 ? onboardingStep - 1 : 1;
+  updateOnboarding();
+}
+
+let analysisReady = false;
+function deployConnections(){
+  const status = document.getElementById('scanStatus');
+  const deployBtn = document.getElementById('deployBtn');
+  const openBtn = document.getElementById('openOverviewBtn');
+  const postCta = document.getElementById('postAnalysisCta');
+  if(!status || !deployBtn || !openBtn || !postCta) return;
+  deployBtn.disabled = true;
+  deployBtn.textContent = 'Analyzing…';
+  status.innerHTML = '<div><strong>Initial analysis in progress</strong><p>Reading Shopify order patterns, Klaviyo coverage, and first-pass orchestration gaps.</p></div><span class="signal"><span class="dot info"></span> Scan running</span>';;
+  setTimeout(() => {
+    analysisReady = true;
+    deployBtn.style.display = 'none';
+    postCta.style.display = 'flex';
+    status.innerHTML = '<div><strong>Initial analysis ready</strong><p>Your first decision layer is available. Continue to the executive overview to review the top priorities and revenue impact.</p></div><span class="signal"><span class="dot good"></span> Analysis complete</span>';;
+  }, 900);
+}
+
+function showBlueprint(id, btn){
+  document.querySelectorAll('.blueprint-screen').forEach(el => el.classList.remove('active'));
+  const target = document.getElementById(id);
+  if(target) target.classList.add('active');
+  document.querySelectorAll('.tab-chip').forEach(t => t.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  const blueprintsView = document.getElementById('blueprints');
+  if(blueprintsView){ blueprintsView.scrollIntoView({block:'start', behavior:'smooth'}); }
+}
+updateOnboarding();
+</script>
+</body>
+</html>
